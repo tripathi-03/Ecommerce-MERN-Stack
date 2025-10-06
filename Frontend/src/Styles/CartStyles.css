@@ -1,0 +1,40 @@
+.cart-page .card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  flex-wrap: wrap;
+}
+
+.cart-page .card img {
+  max-height: 150px;
+  max-width: 150px; /* limit width too for uniform size */
+  width: 40px;
+  height: 40px;
+  object-fit: cover; /* fills container without distortion */
+  border-radius: 5px;
+  display: block;
+}
+
+/* Product info */
+.cart-page .card .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Responsive fix */
+@media (max-width: 768px) {
+  .cart-page .card {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cart-page .card .card-body {
+    text-align: center;
+  }
+}

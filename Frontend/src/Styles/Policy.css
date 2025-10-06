@@ -1,0 +1,289 @@
+.policy-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 60px 0;
+  padding: 40px 20px;
+  gap: 50px;
+  min-height: 80vh;
+}
+
+/* Image styling */
+.policy-container img {
+  width: 80%;
+  max-width: 600px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: brightness(0.95);
+}
+
+.policy-container img:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  filter: brightness(1);
+}
+
+/* Cards container */
+.policy-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual card styling */
+.policy-card {
+  padding: 40px 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+
+.policy-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.policy-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Individual card colors */
+.policy-card:nth-child(1) {
+  border-top: 5px solid #667eea;
+}
+
+.policy-card:nth-child(2) {
+  border-top: 5px solid #f093fb;
+}
+
+.policy-card:nth-child(3) {
+  border-top: 5px solid #4ecdc4;
+}
+
+.policy-card h4 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.policy-card h4::before {
+  content: "✓";
+  color: currentColor;
+  font-weight: bold;
+  font-size: 1.2em;
+  width: 35px;
+  height: 35px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.policy-card:nth-child(1) h4::before {
+  background: rgba(102, 126, 234, 0.1);
+}
+.policy-card:nth-child(2) h4::before {
+  background: rgba(240, 147, 251, 0.1);
+}
+.policy-card:nth-child(3) h4::before {
+  background: rgba(78, 205, 196, 0.1);
+}
+
+.policy-card p {
+  color: #5a6c7d;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.policy-card strong {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Page title */
+.policy-title {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.policy-title::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .policy-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 95%;
+  }
+
+  .policy-card {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .policy-container {
+    margin: 40px 0;
+    padding: 30px 15px;
+    gap: 40px;
+  }
+
+  .policy-cards {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .policy-container img {
+    width: 90%;
+    height: 250px;
+    border-radius: 15px;
+  }
+
+  .policy-title {
+    font-size: 2.5rem;
+  }
+
+  .policy-card {
+    padding: 30px 25px;
+  }
+
+  .policy-card h4 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-container {
+    padding: 20px 10px;
+    gap: 30px;
+  }
+
+  .policy-container img {
+    width: 95%;
+    height: 200px;
+  }
+
+  .policy-title {
+    font-size: 2.2rem;
+  }
+
+  .policy-cards {
+    width: 95%;
+  }
+
+  .policy-card {
+    padding: 25px 20px;
+  }
+
+  .policy-card h4 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.policy-title {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.policy-container img {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.policy-card {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.policy-card:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.policy-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.policy-card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+/* Floating animation for image */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.policy-container img {
+  animation: float 6s ease-in-out infinite;
+}

@@ -1,0 +1,214 @@
+.aboutus {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 60px 0;
+  padding: 40px 20px;
+  gap: 40px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 80vh;
+}
+
+/* Image styling */
+.aboutus img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition);
+  filter: grayscale(0.1);
+}
+
+.aboutus img:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  filter: grayscale(0);
+}
+
+/* Text container */
+.aboutus .col-md-4 {
+  padding: 40px;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow-medium);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.aboutus .col-md-4::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gradient-primary);
+}
+
+.aboutus .col-md-4:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Paragraph alignment and readability */
+.aboutus p {
+  text-align: justify;
+  margin-bottom: 20px;
+  color: var(--text-light);
+  font-weight: 400;
+  position: relative;
+  padding-left: 20px;
+  border-left: 3px solid var(--secondary-color);
+}
+
+.aboutus p::first-letter {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+/* Header styling */
+.aboutus .text-justify {
+  font-size: 1.1em;
+  background: linear-gradient(
+    135deg,
+    var(--text-dark) 0%,
+    var(--text-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Contact section specific */
+.contactus {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Decorative elements */
+.about-decoration {
+  position: relative;
+}
+
+.about-decoration::after {
+  content: "❝";
+  position: absolute;
+  top: -20px;
+  left: -10px;
+  font-size: 4rem;
+  color: var(--secondary-color);
+  opacity: 0.1;
+  font-family: serif;
+}
+
+/* Developer highlight */
+.aboutus strong {
+  color: var(--secondary-color);
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    var(--secondary-color) 0%,
+    var(--accent-color) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Thank you message emphasis */
+.aboutus p:last-child {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 500;
+  border-left: 3px solid var(--accent-color);
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .aboutus {
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 0;
+    padding: 20px 15px;
+    gap: 30px;
+  }
+
+  .aboutus .col-md-6,
+  .aboutus .col-md-4 {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .aboutus img {
+    height: 350px;
+    border-radius: 15px;
+  }
+
+  .aboutus .col-md-4 {
+    padding: 30px 25px;
+    border-radius: 15px;
+  }
+
+  .contactus {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .aboutus p {
+    padding-left: 15px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutus {
+    padding: 15px 10px;
+  }
+
+  .aboutus .col-md-4 {
+    padding: 25px 20px;
+  }
+
+  .aboutus img {
+    height: 280px;
+  }
+
+  .aboutus p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* Animation for page load */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aboutus .col-md-6,
+.aboutus .col-md-4 {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.aboutus .col-md-4 {
+  animation-delay: 0.2s;
+}
